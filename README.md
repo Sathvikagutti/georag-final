@@ -1,21 +1,32 @@
-# GeoRAG-X Integrated Portal — Vijayawada
-AI-powered geospatial decision support for sustainable land-use and urban planning, with an explainable parcel discrepancy audit.
+# GeoRAG-X — Integrated Geospatial Decision Support Portal
+Vijayawada, Andhra Pradesh | Final-year research prototype.
 
-This standalone portal contains the final integrated frontend, Python API, actual precomputed LULC/urban-change layers, GIS arrays, archived government document retrieval, and the parcel-comparison module. It intentionally excludes raw satellite/training archives, original training scripts, old experiment runs and model checkpoints. Those remain in the [complete team handoff](https://drive.google.com/drive/folders/14hpQtYErNAL6sEaf1fGT1kShV6LYK0Zb).
+This repository contains the integrated frontend and Python backend: AOI-based satellite and land-use visualization, urban-change analysis, GIS constraint screening, archived regulatory evidence retrieval, parcel geometry and records comparison, graph discrepancy analysis, model comparison, and reports. Synthetic parcel inputs are included. The original training experiments and raw data are intentionally excluded.
 
-## Run locally
-On Windows install Python 3.11 or 3.12, then double-click **START_WINDOWS.bat**. On Linux/macOS run `sh START_LINUX.sh`. Alternatively create a virtual environment, install `requirements.txt` and run `python server.py`. Open http://127.0.0.1:8765. Do not open static/index.html alone: the actual assessment, RAG and parcel features require the local Python API.
+## Run with the authorized team assets
+The application uses real precomputed maps and GIS/regulatory data. The project-team runtime assets are **not published in this public source-code repository**. Do not substitute synthetic maps for actual outputs.
 
-## What is integrated
-- Satellite-scale map and offline OSM-derived context, AOI selection, 2015/2020/2025 LULC, built-up mask, NDVI/NDBI/NDWI, recovered-pixel provenance and change views.
-- GIS constraints, preliminary suitability screening and archived BM25 evidence with government document references.
-- Actual measurements from uploaded authorized official and field parcel polygons; registration/revenue comparison and fixed-ID graph discrepancy analysis. Only synthetic example parcels are included.
-- Model evaluation and downloadable/printable reports. Model predictions are already exported, so training is not required to run the portal.
+1. Clone/download this repository.
+2. Obtain the team's `03_Final_Frontend_Models_GIS_RAG.zip` from the authorized project handoff shared by the team. Extract it to a local folder.
+3. Install Python 3.11 or 3.12. From this repository run:
 
-## Evaluation and 2025 recovery
-Source-aware hybrid: 90.36% combined OA, 89.23% 2025-only OA on reused spatial holdouts. Separate Prithvi + Landsat transfer hybrid: 90.00% OA on matched 20,000-cell holdout, not deployed to the map. No independent field validation or future accuracy guarantee. The 2025 numerical coverage is 98.10% over the broader footprint; 90,663 candidate cells filled, 6,863 unresolved. All 90,663 candidates had at least two independent QA-screened clear dates in the 2025 corroboration audit; 89,426 (98.64%) agreed within 0.15 across all three indices. The original alternative composite's exact acquisition dates and cloud QA remain unverified. No predictions were retrained using the independent QA composite.
+   ```bash
+   python setup_assets.py "path/to/extracted/GeoRAG_X_Final_Portal"
+   ```
 
-See `qa/cloud_quality/README_CLOUD_QA.md`, `results/metrics.json`, `results/model_comparison.csv`, and the linked full team handoff for reproduction sources.
+   The argument must be the extracted portal directory containing `data`, `results` and `static`. This copies only required runtime assets to ignored local paths, with no network upload.
+4. Windows: run `START_WINDOWS.bat`. Linux/macOS: run `sh START_LINUX.sh`. Or install `requirements.txt` into a virtual environment, then run `python server.py`.
+5. Open http://127.0.0.1:8765. Keep the terminal running. The frontend needs the backend; do not open index.html directly.
 
-## Scope and limitations
-Research prototype, not legal approval or title adjudication. Original imagery provenance, independent field validation, current regulatory applicability and certified survey/official land records must still be verified. Government retrieval is archived/extractive, not a current authority lookup. Land classification uses codes 1 built-up, 2 vegetation, 3 water, 4 open land, 255 NoData. Map imagery uses supplied Landsat-scale imagery and offline GIS, not live high-resolution tiles. Open GeoTIFFs in QGIS. OpenStreetMap contributors, ODbL.
+## Evaluation and integrity
+The source-aware hybrid achieved 90.36% combined OA and 89.23% 2025-only OA on reused spatial holdouts. The separate Prithvi + Landsat transfer comparison achieved 90.00% OA on a matched 20,000-cell holdout and is not deployed to the map. The 2025 coverage improvement is numerical; independent QA-screened imagery corroborates recovered areas, while original alternative-composite acquisition/cloud QA and independent field validation remain unresolved. The installed team assets retain the actual measured outputs, not fabricated examples.
+
+## Limitations
+Research screening, not legal approval or land-title adjudication. Archived document retrieval is extractive, not verification of current law. Actual parcel verification requires authorized cadastral/registration/revenue records and independent certified field surveys. The included parcel demo is synthetic. The portal uses Landsat-scale imagery and offline OSM-derived GIS context, not a live high-resolution satellite basemap. OpenStreetMap contributors, ODbL.
+
+## Test
+With runtime assets installed and the server running at port 8876:
+```bash
+GEORAG_TEST_URL=http://127.0.0.1:8876/ node qa/test_frontend_logic.cjs
+```
+The DOM-shim checks exercise the actual Python API and frontend interactions; visual browser testing is separate.

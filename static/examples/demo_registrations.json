@@ -1,0 +1,18 @@
+[
+  {
+    "parcel_id": "A",
+    "survey_number": "DEMO-A",
+    "extent_m2": 11800,
+    "transaction_date": "2025-06-01",
+    "mutation_status": "completed",
+    "evidence_ref": "SYNTHETIC DEED A"
+  },
+  {
+    "parcel_id": "B",
+    "survey_number": "DEMO-B-OLD",
+    "extent_m2": 10300,
+    "transaction_date": "2025-07-01",
+    "mutation_status": "pending",
+    "evidence_ref": "SYNTHETIC DEED B"
+  }
+]

@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.py[cod]
+.env
+.DS_Store
+Thumbs.db
+# Project-team runtime assets are installed locally from the authorized handoff.
+/data/
+/results/
+/static/layers/
+/static/documents/
+/static/map_meta.json
+/static/transfer_comparison.json
+/static/cloud_quality.json

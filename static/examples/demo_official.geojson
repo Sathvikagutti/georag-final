@@ -1,0 +1,119 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              80.66,
+              16.52
+            ],
+            [
+              80.661,
+              16.52
+            ],
+            [
+              80.661,
+              16.521
+            ],
+            [
+              80.66,
+              16.521
+            ],
+            [
+              80.66,
+              16.52
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "parcel_id": "A",
+        "survey_number": "DEMO-A",
+        "recorded_extent_m2": 11800,
+        "transaction_date": "2025-06-01",
+        "mutation_status": "completed",
+        "evidence_ref": "SYNTHETIC EXAMPLE"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              80.661,
+              16.52
+            ],
+            [
+              80.662,
+              16.52
+            ],
+            [
+              80.662,
+              16.521
+            ],
+            [
+              80.661,
+              16.521
+            ],
+            [
+              80.661,
+              16.52
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "parcel_id": "B",
+        "survey_number": "DEMO-B",
+        "recorded_extent_m2": 11800,
+        "transaction_date": "2025-06-01",
+        "mutation_status": "completed",
+        "evidence_ref": "SYNTHETIC EXAMPLE"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              80.662,
+              16.52
+            ],
+            [
+              80.66300000000001,
+              16.52
+            ],
+            [
+              80.66300000000001,
+              16.521
+            ],
+            [
+              80.662,
+              16.521
+            ],
+            [
+              80.662,
+              16.52
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "parcel_id": "C",
+        "survey_number": "DEMO-C",
+        "recorded_extent_m2": 11800,
+        "transaction_date": "2025-06-01",
+        "mutation_status": "completed",
+        "evidence_ref": "SYNTHETIC EXAMPLE"
+      }
+    }
+  ]
+}

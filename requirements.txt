@@ -1,0 +1,4 @@
+# Portal runtime; no ML retraining is required to launch.
+numpy>=1.26,<3
+shapely>=2.0,<3
+pyproj>=3.6,<4
